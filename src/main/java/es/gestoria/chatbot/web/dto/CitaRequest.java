@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.web.dto;
+package es.gestoria.chatbot.web.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;

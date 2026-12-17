@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.correo;
+package es.gestoria.chatbot.correo;
 
 import jakarta.mail.Address;
 import jakarta.mail.Message;

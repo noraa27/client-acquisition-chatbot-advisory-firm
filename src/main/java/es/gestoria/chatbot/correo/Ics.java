@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.correo;
+package es.gestoria.chatbot.correo;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -19,11 +19,11 @@ final class Ics {
         StringBuilder sb = new StringBuilder();
         linea(sb, "BEGIN:VCALENDAR");
         linea(sb, "VERSION:2.0");
-        linea(sb, "PRODID:-//Gestitel//Chatbot//ES");
+        linea(sb, "PRODID:-//Gestoria//Chatbot//ES");
         linea(sb, "CALSCALE:GREGORIAN");
         linea(sb, "METHOD:PUBLISH");
         linea(sb, "BEGIN:VEVENT");
-        linea(sb, "UID:" + uid + "@gestitel");
+        linea(sb, "UID:" + uid + "@gestoria");
         linea(sb, "DTSTAMP:" + UTC.format(Instant.now()));
         linea(sb, "DTSTART:" + UTC.format(inicio));
         linea(sb, "DTEND:" + UTC.format(fin));

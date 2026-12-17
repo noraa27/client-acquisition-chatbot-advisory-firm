@@ -1,8 +1,8 @@
-package es.gestitel.chatbot.web;
+package es.gestoria.chatbot.web;
 
-import es.gestitel.chatbot.cita.Cita;
-import es.gestitel.chatbot.cita.CitaService;
-import es.gestitel.chatbot.web.Errores.NoEncontrado;
+import es.gestoria.chatbot.cita.Cita;
+import es.gestoria.chatbot.cita.CitaService;
+import es.gestoria.chatbot.web.Errores.NoEncontrado;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -57,7 +57,7 @@ public class GestionController {
         return ResponseEntity.status(status)
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_HTML_VALUE + ";charset=UTF-8")
                 .header("Referrer-Policy", "no-referrer")
-                .body("<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>Gestitel · Citas</title>"
+                .body("<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>Citas</title>"
                         + "<div style=\"font:17px/1.5 system-ui;max-width:560px;margin:12vh auto;padding:0 16px\">" + cuerpo + "</div>");
     }
 }

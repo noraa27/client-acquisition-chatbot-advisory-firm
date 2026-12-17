@@ -1,10 +1,10 @@
-package es.gestitel.chatbot.agenda;
+package es.gestoria.chatbot.agenda;
 
-import es.gestitel.chatbot.cita.Cita;
-import es.gestitel.chatbot.cita.CitaRepository;
-import es.gestitel.chatbot.config.GestitelProperties;
-import es.gestitel.chatbot.config.GestitelProperties.Gestora;
-import es.gestitel.chatbot.gestora.GestoraService;
+import es.gestoria.chatbot.cita.Cita;
+import es.gestoria.chatbot.cita.CitaRepository;
+import es.gestoria.chatbot.config.GestoriaProperties;
+import es.gestoria.chatbot.config.GestoriaProperties.Gestora;
+import es.gestoria.chatbot.gestora.GestoraService;
 import org.springframework.stereotype.Service;
 
 import java.time.*;
@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Huecos que ve el cliente: horario de Gestitel − festivos − descansos de la gestora − citas ya reservadas.
+ * Huecos que ve el cliente: horario de la gestoría − festivos − descansos de la gestora − citas ya reservadas.
  * Todo sale de application.yml y de la tabla cita; no se consulta ningún calendario externo.
  */
 @Service
@@ -27,11 +27,11 @@ public class AgendaService {
 
     public record Huecos(String gestora, int duracion, List<Dia> dias) {}
 
-    private final GestitelProperties.Agenda agenda;
+    private final GestoriaProperties.Agenda agenda;
     private final GestoraService gestoras;
     private final CitaRepository citas;
 
-    public AgendaService(GestitelProperties props, GestoraService gestoras, CitaRepository citas) {
+    public AgendaService(GestoriaProperties props, GestoraService gestoras, CitaRepository citas) {
         this.agenda = props.agenda();
         this.gestoras = gestoras;
         this.citas = citas;

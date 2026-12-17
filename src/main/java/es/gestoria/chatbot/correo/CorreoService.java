@@ -1,8 +1,8 @@
-package es.gestitel.chatbot.correo;
+package es.gestoria.chatbot.correo;
 
-import es.gestitel.chatbot.cita.Cita;
-import es.gestitel.chatbot.config.GestitelProperties;
-import es.gestitel.chatbot.config.GestitelProperties.Gestora;
+import es.gestoria.chatbot.cita.Cita;
+import es.gestoria.chatbot.config.GestoriaProperties;
+import es.gestoria.chatbot.config.GestoriaProperties.Gestora;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -29,9 +29,9 @@ public class CorreoService {
     private static final DateTimeFormatter CORTA = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", Locale.forLanguageTag("es-ES"));
 
     private final JavaMailSender mail;
-    private final GestitelProperties props;
+    private final GestoriaProperties props;
 
-    public CorreoService(JavaMailSender mail, GestitelProperties props) {
+    public CorreoService(JavaMailSender mail, GestoriaProperties props) {
         this.mail = mail;
         this.props = props;
     }
@@ -87,7 +87,7 @@ public class CorreoService {
 
     // ---------- internos ----------
 
-    /** "Cita con Gestitel - Autónomo" */
+    /** "Cita con <nombre de la gestoría> - Autónomo" */
     public String asuntoCita(Cita c) {
         return "Cita con " + props.nombre() + " - " + props.agenda().tipoGestion(c.getServicio());
     }

@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.web;
+package es.gestoria.chatbot.web;
 
 /** Excepciones de negocio; ApiExceptionHandler las traduce a códigos HTTP. */
 public final class Errores {

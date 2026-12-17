@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.web.dto;
+package es.gestoria.chatbot.web.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

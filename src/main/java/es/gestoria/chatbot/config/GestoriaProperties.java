@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.config;
+package es.gestoria.chatbot.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -9,8 +9,8 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
-@ConfigurationProperties(prefix = "gestitel")
-public record GestitelProperties(
+@ConfigurationProperties(prefix = "gestoria")
+public record GestoriaProperties(
         String nombre,
         String urlPublica,
         List<String> corsOrigins,

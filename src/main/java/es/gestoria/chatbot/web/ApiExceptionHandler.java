@@ -1,7 +1,7 @@
-package es.gestitel.chatbot.web;
+package es.gestoria.chatbot.web;
 
-import es.gestitel.chatbot.web.Errores.HuecoOcupado;
-import es.gestitel.chatbot.web.Errores.NoEncontrado;
+import es.gestoria.chatbot.web.Errores.HuecoOcupado;
+import es.gestoria.chatbot.web.Errores.NoEncontrado;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

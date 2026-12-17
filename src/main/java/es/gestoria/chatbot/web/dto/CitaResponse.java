@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.web.dto;
+package es.gestoria.chatbot.web.dto;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;

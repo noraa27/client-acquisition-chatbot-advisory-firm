@@ -1,10 +1,10 @@
-package es.gestitel.chatbot.web;
+package es.gestoria.chatbot.web;
 
-import es.gestitel.chatbot.agenda.AgendaService;
-import es.gestitel.chatbot.cita.CitaService;
-import es.gestitel.chatbot.web.dto.CitaRequest;
-import es.gestitel.chatbot.web.dto.CitaResponse;
-import es.gestitel.chatbot.web.dto.DudaRequest;
+import es.gestoria.chatbot.agenda.AgendaService;
+import es.gestoria.chatbot.cita.CitaService;
+import es.gestoria.chatbot.web.dto.CitaRequest;
+import es.gestoria.chatbot.web.dto.CitaResponse;
+import es.gestoria.chatbot.web.dto.DudaRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.http.HttpStatus;

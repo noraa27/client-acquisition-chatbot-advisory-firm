@@ -1,16 +1,16 @@
-package es.gestitel.chatbot.gestora;
+package es.gestoria.chatbot.gestora;
 
-import es.gestitel.chatbot.config.GestitelProperties;
-import es.gestitel.chatbot.config.GestitelProperties.Gestora;
-import es.gestitel.chatbot.web.Errores.NoEncontrado;
+import es.gestoria.chatbot.config.GestoriaProperties;
+import es.gestoria.chatbot.config.GestoriaProperties.Gestora;
+import es.gestoria.chatbot.web.Errores.NoEncontrado;
 import org.springframework.stereotype.Service;
 
 @Service
 public class GestoraService {
 
-    private final GestitelProperties props;
+    private final GestoriaProperties props;
 
-    public GestoraService(GestitelProperties props) {
+    public GestoraService(GestoriaProperties props) {
         this.props = props;
     }
 

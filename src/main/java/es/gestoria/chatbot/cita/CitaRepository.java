@@ -1,4 +1,4 @@
-package es.gestitel.chatbot.cita;
+package es.gestoria.chatbot.cita;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

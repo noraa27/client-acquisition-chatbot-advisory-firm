@@ -1,16 +1,16 @@
-package es.gestitel.chatbot.cita;
+package es.gestoria.chatbot.cita;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import es.gestitel.chatbot.agenda.AgendaService;
-import es.gestitel.chatbot.config.GestitelProperties;
-import es.gestitel.chatbot.config.GestitelProperties.Gestora;
-import es.gestitel.chatbot.correo.CorreoService;
-import es.gestitel.chatbot.gestora.GestoraService;
-import es.gestitel.chatbot.web.Errores.HuecoOcupado;
-import es.gestitel.chatbot.web.Errores.NoEncontrado;
-import es.gestitel.chatbot.web.dto.CitaRequest;
-import es.gestitel.chatbot.web.dto.CitaResponse;
+import es.gestoria.chatbot.agenda.AgendaService;
+import es.gestoria.chatbot.config.GestoriaProperties;
+import es.gestoria.chatbot.config.GestoriaProperties.Gestora;
+import es.gestoria.chatbot.correo.CorreoService;
+import es.gestoria.chatbot.gestora.GestoraService;
+import es.gestoria.chatbot.web.Errores.HuecoOcupado;
+import es.gestoria.chatbot.web.Errores.NoEncontrado;
+import es.gestoria.chatbot.web.dto.CitaRequest;
+import es.gestoria.chatbot.web.dto.CitaResponse;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
@@ -25,14 +25,14 @@ import java.util.UUID;
 @Service
 public class CitaService {
 
-    private final GestitelProperties props;
+    private final GestoriaProperties props;
     private final GestoraService gestoras;
     private final AgendaService agenda;
     private final CitaRepository citas;
     private final CorreoService correo;
     private final ObjectMapper json;
 
-    public CitaService(GestitelProperties props, GestoraService gestoras, AgendaService agenda,
+    public CitaService(GestoriaProperties props, GestoraService gestoras, AgendaService agenda,
                        CitaRepository citas, CorreoService correo, ObjectMapper json) {
         this.props = props;
         this.gestoras = gestoras;
