@@ -4,10 +4,10 @@
 # - Database: H2, stored in ./data (no PostgreSQL needed). Delete the folder to start from scratch.
 # - Emails: printed in the console instead of being sent (see ConsoleMailSender).
 # - Browse the stored appointments at http://localhost:8080/h2-console
-#   (JDBC URL: jdbc:h2:file:./data/gestitel-dev, user: sa, empty password).
+#   (JDBC URL: jdbc:h2:file:./data/gestoria-dev, user: sa, empty password).
 spring:
   datasource:
-    url: jdbc:h2:file:./data/gestitel-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    url: jdbc:h2:file:./data/gestoria-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
     username: sa
     password: ""
   sql:
@@ -17,5 +17,5 @@ spring:
     console:
       enabled: true
 
-gestitel:
+gestoria:
   url-publica: http://localhost:8080

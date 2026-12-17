@@ -5,13 +5,13 @@ services:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_DB: gestitel
-      POSTGRES_USER: gestitel
+      POSTGRES_DB: gestoria
+      POSTGRES_USER: gestoria
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is missing in .env}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U gestitel -d gestitel"]
+      test: ["CMD-SHELL", "pg_isready -U gestoria -d gestoria"]
       interval: 5s
       retries: 10
 
@@ -23,8 +23,8 @@ services:
         condition: service_healthy
     env_file: .env
     environment:
-      DB_URL: jdbc:postgresql://db:5432/gestitel
-      DB_USER: gestitel
+      DB_URL: jdbc:postgresql://db:5432/gestoria
+      DB_USER: gestoria
     volumes:
       # Advisors, days off, holidays and opening hours: edit them here without rebuilding (docker compose restart app)
       - ./config:/app/config:ro

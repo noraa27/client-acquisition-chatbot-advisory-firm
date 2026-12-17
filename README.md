@@ -1,10 +1,10 @@
-# Gestitel chatbot
+# Gestoría chatbot
 
-Lead-capture and screening chatbot for **Gestitel**, an online accounting & tax agency (*gestoría*).
+Lead-capture and screening chatbot for an online accounting & tax agency (*gestoría*).
 The client chats, sees a fixed price for their case, and books a video call in the chat's own calendar.
 The agency receives an **email** with the appointment. No Google Calendar or paid APIs: just Spring Boot, a database and an SMTP server.
 
-> The chat itself is in Spanish because Gestitel's clients are in Spain. Code identifiers and config keys are also in Spanish.
+> The chat itself is in Spanish because the agency's clients are in Spain. Code identifiers and config keys are also in Spanish.
 
 ## Features
 
@@ -47,22 +47,22 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
 - **Emails are not sent**: they are printed in the console, between `===== EMAIL (dev profile, not sent) =====` lines.
 - **Database**: H2, stored in the `data/` folder of the project. Delete that folder to start from scratch.
 - To see the stored appointments: **http://localhost:8080/h2-console**
-  JDBC URL `jdbc:h2:file:./data/gestitel-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE`, user `sa`, empty password.
+  JDBC URL `jdbc:h2:file:./data/gestoria-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE`, user `sa`, empty password.
 
 ### Option 2 — with PostgreSQL (same as production)
 
 1. **Start PostgreSQL** and create the user and database:
 
    ```sql
-   CREATE USER gestitel WITH PASSWORD 'gestitel';
-   CREATE DATABASE gestitel OWNER gestitel;
+   CREATE USER gestoria WITH PASSWORD 'gestoria';
+   CREATE DATABASE gestoria OWNER gestoria;
    ```
 
    With Docker:
 
    ```bash
-   docker run -d --name gestitel-db -e POSTGRES_DB=gestitel -e POSTGRES_USER=gestitel \
-     -e POSTGRES_PASSWORD=gestitel -p 5432:5432 postgres:16
+   docker run -d --name gestoria-db -e POSTGRES_DB=gestoria -e POSTGRES_USER=gestoria \
+     -e POSTGRES_PASSWORD=gestoria -p 5432:5432 postgres:16
    ```
 
    On Windows, without admin rights, using the PostgreSQL binaries (adjust the version folder):
@@ -71,8 +71,8 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
    $pg="C:\Program Files\PostgreSQL\19\bin"
    & "$pg\initdb.exe" -D "$env:USERPROFILE\pgdata" -U postgres -A trust -E UTF8
    & "$pg\pg_ctl.exe" -D "$env:USERPROFILE\pgdata" -l "$env:USERPROFILE\pgdata\log.txt" start
-   & "$pg\psql.exe" -U postgres -c "CREATE USER gestitel WITH PASSWORD 'gestitel';"
-   & "$pg\psql.exe" -U postgres -c "CREATE DATABASE gestitel OWNER gestitel;"
+   & "$pg\psql.exe" -U postgres -c "CREATE USER gestoria WITH PASSWORD 'gestoria';"
+   & "$pg\psql.exe" -U postgres -c "CREATE DATABASE gestoria OWNER gestoria;"
    ```
 
    After a reboot, only the `pg_ctl ... start` line needs repeating.
@@ -99,18 +99,19 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
 Everything lives in `src/main/resources/application.yml` (and, on the server, in `config/application.yml`, which overrides it):
 
 ```yaml
-gestitel:
+gestoria:
   gestoras:
     - id: ana
       nombre: Ana
-      email: ana@gestitel.es
+      email: ana@tugestoria.es
       servicios: [aut, renta, otro]
-      videollamada: https://meet.jit.si/gestitel-ana   # fixed room (Meet, Zoom, Jitsi...)
+      videollamada: https://meet.jit.si/gestoria-ana   # fixed room (Meet, Zoom, Jitsi...)
       descansos: ["2026-12-14/2026-12-18"]
 ```
 
 | Setting | Meaning |
 |---|---|
+| `nombre` | Agency name shown in the emails and in the appointment subject ("Cita con <nombre> - …"). The chat has its own copy in `C.nombre` (`static/index.html`) |
 | `gestoras[].servicios` | Which types of service each advisor handles |
 | `gestoras[].descansos` | Days off: one day `"2027-02-03"` or a range `"2027-02-01/2027-02-05"` |
 | `gestoras[].videollamada` | Fixed video-call link. Jitsi (`meet.jit.si/anything`) is free and needs no account. If empty, the client is told the link will be sent later |
@@ -127,7 +128,7 @@ Prices and screening questions live in the chat itself (`C.tarifas` and `F` in `
 |---|---|
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL connection |
 | `MAIL_HOST` / `MAIL_PORT` | `smtp.gmail.com` / `587` |
-| `MAIL_USER` / `MAIL_PASSWORD` | `citas@gestitel.es` / app password |
+| `MAIL_USER` / `MAIL_PASSWORD` | `citas@tugestoria.es` / app password |
 | `MAIL_FROM` | Sender address |
 | `EMAIL_GESTORIA` | Inbox that receives new appointments |
 | `URL_PUBLICA` | Public URL of the backend, used in the cancellation link |

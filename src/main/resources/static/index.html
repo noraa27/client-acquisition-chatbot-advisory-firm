@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestitel · Pide tu cita</title>
+<title>Pide tu cita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:4px;ove
 </head>
 <body>
 <div class="band">
-  <h1>Gestitel</h1>
+  <h1>Pide tu cita</h1>
   <p class="sub">Cuéntanos qué necesitas: te decimos el plan, el precio y te damos cita por videollamada.</p>
   <div class="grid">
     <section class="chat" aria-label="Chat">
@@ -126,8 +126,8 @@ code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:4px;ove
 <script>
 {
 const C={
-  nombre:'Gestitel',
-  api:location.origin, // mismo dominio que el backend. Pon la URL del backend si el chat se sirve desde otra web, p. ej. 'https://api.gestitel.es'. Vacío = modo demo (sin backend)
+  nombre:'Gestoría Ejemplo',
+  api:location.origin, // mismo dominio que el backend. Pon la URL del backend si el chat se sirve desde otra web, p. ej. 'https://api.tugestoria.es'. Vacío = modo demo (sin backend)
   agenda:{
     dias:{1:[['09:00','14:00'],['16:00','19:00']],2:[['09:00','14:00'],['16:00','19:00']],3:[['09:00','14:00'],['16:00','19:00']],4:[['09:00','14:00'],['16:00','19:00']],5:[['09:00','14:00']]},
     dur:{aut:30,soc:45,renta:30,lab:30,otro:30},
@@ -244,7 +244,7 @@ function decidir(){
     S.estado='Cualificado · no reserva';panel();bot('Sin problema. Aquí tienes la tarifa para cuando lo decidas.');fin();
   });
 }
-// Cierre: en vez de "Empezar de nuevo", dudas u otra gestión con Gestitel
+// Cierre: en vez de "Empezar de nuevo", dudas u otra gestión con la gestoría
 function fin(primeraVez){
   const hecho=S.fase==='hecho';
   // Tras la cita: las dudas se escriben abajo, así que solo dos botones

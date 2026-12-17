@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/gestitel}
-    username: ${DB_USER:gestitel}
-    password: ${DB_PASSWORD:gestitel}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gestoria}
+    username: ${DB_USER:gestoria}
+    password: ${DB_PASSWORD:gestoria}
   jpa:
     hibernate:
       ddl-auto: none
@@ -11,7 +11,7 @@ spring:
     init:
       mode: always   # runs schema.sql (CREATE TABLE IF NOT EXISTS)
 
-  # Gestitel's mail server (their hosting provider, Google Workspace, Outlook...).
+  # The agency's mail server (their hosting provider, Google Workspace, Outlook...).
   # With Gmail/Workspace: smtp.gmail.com, port 587 and an "app password".
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
@@ -24,34 +24,34 @@ spring:
       mail.smtp.connectiontimeout: 10000
       mail.smtp.timeout: 10000
 
-gestitel:
-  nombre: Gestitel
+gestoria:
+  nombre: Gestoría Ejemplo
   # Public address of the backend: used in the "Cancel appointment" link in the emails
   url-publica: ${URL_PUBLICA:http://localhost:8080}
-  # Websites allowed to load the chat (Gestitel's website)
-  cors-origins: ${CORS_ORIGINS:https://gestitel.es,http://localhost:8080,http://localhost:5500}
+  # Websites allowed to load the chat (the agency's website)
+  cors-origins: ${CORS_ORIGINS:https://tugestoria.es,http://localhost:8080,http://localhost:5500}
 
   # Inbox that receives new-appointment notices (in addition to the advisor handling it)
-  email-gestoria: ${EMAIL_GESTORIA:citas@gestitel.es}
+  email-gestoria: ${EMAIL_GESTORIA:citas@tugestoria.es}
   # Sender of the emails (usually the same SMTP user)
-  remitente: ${MAIL_FROM:citas@gestitel.es}
+  remitente: ${MAIL_FROM:citas@tugestoria.es}
 
   # Assignment by type of service. Services: aut, soc, renta, lab, otro
   gestoras:
     - id: ana
       nombre: Ana
-      email: ana@gestitel.es
+      email: ana@tugestoria.es
       servicios: [aut, renta, otro]
       # Fixed video-call room link (Meet, Zoom, Jitsi...). If left empty,
       # the client's email says the link will be sent before the appointment.
-      videollamada: https://meet.jit.si/gestitel-ana
+      videollamada: https://meet.jit.si/gestoria-ana
       # Days off: "YYYY-MM-DD" or a range "YYYY-MM-DD/YYYY-MM-DD"
       descansos: ["2026-12-14/2026-12-18"]
     - id: laura
       nombre: Laura
-      email: laura@gestitel.es
+      email: laura@tugestoria.es
       servicios: [soc, lab]
-      videollamada: https://meet.jit.si/gestitel-laura
+      videollamada: https://meet.jit.si/gestoria-laura
       descansos: ["2026-12-28/2027-01-05"]
 
   agenda:
@@ -73,7 +73,7 @@ gestitel:
       renta: 30
       lab: 30
       otro: 30
-    tipos-gestion:   # text used in the subject: "Cita con Gestitel - <type>" (shown to clients, in Spanish)
+    tipos-gestion:   # text used in the subject: "Cita con <nombre> - <type>" (shown to clients, in Spanish)
       aut: Autónomo
       soc: Sociedad
       renta: Declaración de la renta

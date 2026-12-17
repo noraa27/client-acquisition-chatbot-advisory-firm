@@ -10,7 +10,7 @@ RUN mvn -q -B package -DskipTests
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 RUN useradd -r -u 1001 app
-COPY --from=build /app/target/gestitel-chatbot-*.jar app.jar
+COPY --from=build /app/target/gestoria-chatbot-*.jar app.jar
 USER app
 EXPOSE 8080
 # Keep memory low so it fits comfortably on a small server
