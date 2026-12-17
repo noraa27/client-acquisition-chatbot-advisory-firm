@@ -1,4 +1,4 @@
-# Gestoría chatbot
+# Client adquisition chatbot for advisory firm
 
 Lead-capture and screening chatbot for an online accounting & tax agency (*gestoría*).
 The client chats, sees a fixed price for their case, and books a video call in the chat's own calendar.
