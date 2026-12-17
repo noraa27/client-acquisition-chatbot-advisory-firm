@@ -1,0 +1,21 @@
+# "dev" profile: run on your own computer without installing anything.
+#   mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+#
+# - Database: H2, stored in ./data (no PostgreSQL needed). Delete the folder to start from scratch.
+# - Emails: printed in the console instead of being sent (see ConsoleMailSender).
+# - Browse the stored appointments at http://localhost:8080/h2-console
+#   (JDBC URL: jdbc:h2:file:./data/gestitel-dev, user: sa, empty password).
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/gestitel-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+  sql:
+    init:
+      schema-locations: classpath:schema-h2.sql
+  h2:
+    console:
+      enabled: true
+
+gestitel:
+  url-publica: http://localhost:8080

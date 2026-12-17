@@ -1,0 +1,5 @@
+.env
+target/
+backups/
+# Local database of the "dev" profile
+data/

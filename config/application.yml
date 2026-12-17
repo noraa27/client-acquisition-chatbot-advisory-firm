@@ -1,0 +1,51 @@
+# Server-side configuration, editable without rebuilding (overrides the one inside the .jar).
+# After any change:  docker compose restart app
+gestitel:
+  # Assignment by type of service. Services: aut, soc, renta, lab, otro
+  gestoras:
+    - id: ana
+      nombre: Ana
+      email: ana@gestitel.es
+      servicios: [aut, renta, otro]
+      # Fixed video-call room link (Meet, Zoom, Jitsi...). If left empty,
+      # the client's email says the link will be sent before the appointment.
+      videollamada: https://meet.jit.si/gestitel-ana
+      # Days off: "YYYY-MM-DD" or a range "YYYY-MM-DD/YYYY-MM-DD"
+      descansos: ["2026-12-14/2026-12-18"]
+    - id: laura
+      nombre: Laura
+      email: laura@gestitel.es
+      servicios: [soc, lab]
+      videollamada: https://meet.jit.si/gestitel-laura
+      descansos: ["2026-12-28/2027-01-05"]
+
+  agenda:
+    zona: Europe/Madrid
+    dias-visibles: 15            # bookable days shown in the calendar
+    antelacion-horas: 24         # minimum notice for a normal booking
+    antelacion-urgente-horas: 4  # minimum notice when the client has an urgent deadline
+    # Urgent (deadline in less than 7 days): only offer slots up to today + 7
+    dias-urgente: 7
+    horario:                     # opening hours per weekday
+      MONDAY:    ["09:00-14:00", "16:00-19:00"]
+      TUESDAY:   ["09:00-14:00", "16:00-19:00"]
+      WEDNESDAY: ["09:00-14:00", "16:00-19:00"]
+      THURSDAY:  ["09:00-14:00", "16:00-19:00"]
+      FRIDAY:    ["09:00-14:00"]
+    duraciones:      # minutes per type of service
+      aut: 30
+      soc: 45
+      renta: 30
+      lab: 30
+      otro: 30
+    tipos-gestion:   # text used in the subject: "Cita con Gestitel - <type>" (shown to clients, in Spanish)
+      aut: Autónomo
+      soc: Sociedad
+      renta: Declaración de la renta
+      lab: Nóminas y laboral
+      otro: Consulta personalizada
+    festivos:        # public holidays (office closed)
+      - "2026-12-08"
+      - "2026-12-25"
+      - "2027-01-01"
+      - "2027-01-06"

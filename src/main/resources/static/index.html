@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestitel · Pide tu cita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clara, comercial, sin rodeos; una herramienta que funciona.
+   IDEA: un plano de metro: el cliente recorre estaciones Necesidad → Filtro → Tarifa → Datos → Cita.
+   PICTURE: el propio chat, con la línea gruesa de estaciones encima; al lado, la ficha que recibe el gestor.
+   COLOUR and TYPE: blanco, tinta negra, azul #0a5cff dominante, verde #00a05a cualificado, rojo #e6261f descartado, ámbar acento. Figtree 800 + Figtree.
+   LAYOUT: título modesto, chat grande a la izquierda, ficha del lead a la derecha; se apila por debajo de 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111,#f2f3f5);--mut:light-dark(#5b6170,#9aa1ad);--line:light-dark(#e4e6ea,#262b35);--card:light-dark(#f6f7f9,#161a22);--blue:#0a5cff;--green:#00a05a;--red:#e6261f;--amber:#ffb400;--bub:light-dark(#eef3ff,#16213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-weight:800;font-size:20px;margin:0 0 12px}
+.sub{color:var(--mut);margin:0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:24px;margin-top:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chat{border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,82vh);background:var(--bg)}
+.metro{display:flex;justify-content:space-between;position:relative;padding:18px 22px 12px;border-bottom:1px solid var(--line)}
+.metro::before{content:"";position:absolute;left:34px;right:34px;top:27px;height:6px;border-radius:3px;background:var(--line)}
+.metro .fill{position:absolute;left:34px;top:27px;height:6px;border-radius:3px;background:var(--blue);transition:width .4s}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mut);z-index:1}
+.st i{width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--line);transition:border-color .3s}
+.st.on{color:var(--ink);font-weight:600}.st.on i{border-color:var(--blue)}
+.st.bad i{border-color:var(--red)}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-line}
+.bot{background:var(--bub);border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:var(--blue);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
+.opts button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--blue);color:#fff}
+.opts button:disabled{opacity:.4;cursor:default}
+.btn.solid{background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tar{align-self:flex-start;width:min(100%,400px);border:2px solid var(--ink);border-radius:14px;padding:16px;background:var(--bg)}
+.tar h3{margin:0;font-size:17px}
+.tar .p{font-weight:800;font-size:30px;line-height:1.1;margin:6px 0 2px;white-space:nowrap}
+.tar .p small{font-size:15px;font-weight:600;color:var(--mut)}
+.tar ul{list-style:none;padding:0;margin:10px 0}
+.tar li{padding:3px 0 3px 26px;position:relative}
+.tar li::before{position:absolute;left:0;font-weight:800}
+.tar li.y::before{content:"✓";color:var(--green)}.tar li.n::before{content:"✕";color:var(--red)}
+.tar .nota{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.tar .ex{margin-top:8px;font-size:14px;background:var(--card);padding:8px 10px;border-radius:8px}
+form.f{align-self:flex-start;width:min(100%,400px);display:grid;gap:10px;background:var(--card);padding:14px;border-radius:14px}
+form.f label{font-size:14px;font-weight:600}
+form.f input[type=text],form.f input[type=email],form.f input[type=tel]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.in input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink)}
+.side{display:grid;gap:16px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.estado{display:inline-block;font-weight:800;padding:4px 12px;border-radius:14px;background:var(--line);margin-bottom:12px}
+.estado.ok{background:var(--green);color:#fff}.estado.ko{background:var(--red);color:#fff}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mut)}
+ol.how{padding-left:20px;margin:0}ol.how li{margin-bottom:6px}
+code{font-size:14px;background:var(--line);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.cal{align-self:flex-start;width:min(100%,440px);border:2px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:12px;background:var(--bg)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.day{flex:none;scroll-snap-align:start;width:62px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.day b{font-size:22px;font-weight:800;line-height:1.1}
+.day.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.day.fest{border-style:dashed;color:var(--mut)}.day.fest span:last-child{color:var(--red);font-weight:600}.day.desc span:last-child{color:#b77900}.day.desc.sel{border-color:var(--amber)}.descs{display:block;font-size:13px;color:#b77900;font-weight:600}
+.day.fest.sel{background:var(--card);border-color:var(--red);color:var(--ink)}
+.dlabel{font-weight:800;text-transform:capitalize}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{font:inherit;font-weight:600;min-height:44px;border:1.5px solid var(--blue);border-radius:10px;background:var(--bg);color:var(--blue);cursor:pointer;white-space:nowrap}
+.slot:disabled{border-color:var(--line);color:var(--mut);text-decoration:line-through;cursor:default;opacity:.6}
+.slot.sel{background:var(--blue);color:#fff}
+.conf:disabled{opacity:.45;cursor:default}
+.ag{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ag li{display:grid;border-left:5px solid var(--green);padding-left:10px}
+.agh{font-size:16px;margin:14px 0 8px}.agh:first-child{margin-top:0}.agh small{font-weight:400;color:var(--mut);font-size:13px}
+.ag li.u{border-left-color:var(--red)}.ag .un{color:var(--red);font-weight:600}.tar .ex.urg{background:color-mix(in srgb,var(--red) 14%,transparent);font-weight:600}
+.ag b{text-transform:capitalize}.ag span{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Gestitel</h1>
+  <p class="sub">Cuéntanos qué necesitas: te decimos el plan, el precio y te damos cita por videollamada.</p>
+  <div class="grid">
+    <section class="chat" aria-label="Chat">
+      <div class="metro" id="metro"><div class="fill" id="fill"></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="in" id="in"><input id="txt" type="text" placeholder="Escribe aquí…" aria-label="Mensaje" autocomplete="off"><button class="btn solid" type="submit">Enviar</button></form>
+    </section>
+    <!-- Paneles internos (ficha, agenda): ocultos al cliente; el gestor lo ve todo en su Google Calendar -->
+    <aside class="side" hidden>
+      <div class="panel">
+        <h2>Ficha que recibe el gestor</h2>
+        <span class="estado" id="estado">En curso</span>
+        <dl id="ficha"></dl>
+        <p style="margin:14px 0 0"><button class="btn" id="copy" type="button">Copiar JSON del lead</button></p>
+      </div>
+      <div class="panel">
+        <h2>Agenda de la gestoría</h2>
+        <div id="agenda"></div>
+      </div>
+      <div class="panel">
+        <h2>Cómo adaptarlo</h2>
+        <ol class="how">
+          <li>Tarifas reales en <code>C.tarifas</code>: el bot nunca inventa precios, solo pinta estas tarjetas.</li>
+          <li>Preguntas y reglas de descarte en <code>F</code> (cada servicio tiene su <code>decide</code>).</li>
+          <li>Reparto por tipo de gestión y días de descanso de cada gestora en <code>C.agenda.gestoras</code>. En producción, gestoras, servicios y descansos se configuran en el backend (<code>application.yml</code>) y cada reserva llega por correo a la gestoría.</li>
+          <li>Horario, duración por servicio, antelación (normal y urgente) y festivos en <code>C.agenda</code>. Aquí solo se descuentan las citas de esta sesión; en producción los huecos los da la agenda real.</li>
+          <li>Prueba a escribir una duda fiscal: el bot la redirige a la cita y la anota en la ficha.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+{
+const C={
+  nombre:'Gestitel',
+  api:location.origin, // mismo dominio que el backend. Pon la URL del backend si el chat se sirve desde otra web, p. ej. 'https://api.gestitel.es'. Vacío = modo demo (sin backend)
+  agenda:{
+    dias:{1:[['09:00','14:00'],['16:00','19:00']],2:[['09:00','14:00'],['16:00','19:00']],3:[['09:00','14:00'],['16:00','19:00']],4:[['09:00','14:00'],['16:00','19:00']],5:[['09:00','14:00']]},
+    dur:{aut:30,soc:45,renta:30,lab:30,otro:30},
+    // Reparto por tipo de gestión: cada gestora tiene su propia agenda
+    gestoras:{
+      ana:{nombre:'Ana',servicios:['aut','renta','otro'],descansos:[['2026-12-14','2026-12-18']]},
+      laura:{nombre:'Laura',servicios:['soc','lab'],descansos:[['2026-12-28','2027-01-05']]}
+    },
+    antelacionHoras:24, antelacionUrgenteHoras:4, diasVisibles:15,
+    diasUrgente:7, // si es urgente, solo se ofrecen días hasta hoy + 7
+    festivos:['2026-12-08','2026-12-25','2027-01-01','2027-01-06'],
+    lugar:'Videollamada'
+  },
+  consulta:'La primera consulta es gratuita y por videollamada: somos una gestoría 100 % online.',
+  tarifas:{
+    autBasico:{t:'Autónomo Básico',p:'60 €',u:'/mes + IVA',inc:['Contabilidad y libros registro','IVA e IRPF trimestrales','Declaración de la renta anual'],exc:['Nóminas: 15 €/trabajador al mes'],nota:'Hasta 30 facturas al mes · Sin permanencia'},
+    autPro:{t:'Autónomo Pro',p:'90 €',u:'/mes + IVA',inc:['Todo lo del plan Básico','Hasta 100 facturas al mes','Gestor asignado por teléfono'],exc:['Nóminas: 15 €/trabajador al mes'],nota:'Sin permanencia'},
+    soc:{t:'Sociedad Estándar',p:'180 €',u:'/mes + IVA',inc:['Contabilidad completa','IVA y retenciones trimestrales','Impuesto de Sociedades y cuentas anuales'],exc:['Nóminas: 15 €/trabajador al mes'],nota:'Hasta 100 facturas al mes · Permanencia 12 meses'},
+    socPlus:{t:'Sociedad Plus',p:'280 €',u:'/mes + IVA',inc:['Todo lo del plan Estándar','Hasta 300 facturas al mes','Informe trimestral de resultados'],exc:['Nóminas: 15 €/trabajador al mes'],nota:'Permanencia 12 meses'},
+    rentaS:{t:'Renta sencilla',p:'45 €',u:'pago único, IVA incl.',inc:['Rendimientos del trabajo o pensión','Revisión de deducciones','Presentación telemática'],exc:['Alquileres, inversiones o actividad económica'],nota:'Tráenos el borrador o tu Cl@ve'},
+    rentaC:{t:'Renta con rendimientos',p:'85 €',u:'pago único, IVA incl.',inc:['Alquileres e inmuebles','Venta de acciones o fondos','Revisión de deducciones'],exc:['Actividad de autónomo (va en su plan)'],nota:'Presentación telemática incluida'},
+    lab:{t:'Laboral y nóminas',p:'18 €',u:'/trabajador al mes + IVA',inc:['Nóminas y seguros sociales','Altas, bajas y contratos','Modelo 111 y 190'],exc:['Despidos y conciliaciones: presupuesto aparte'],nota:'Mínimo 50 €/mes'},
+    consulta:{t:'Consulta personalizada',p:'Gratis',u:'primera videollamada',inc:['Videollamada de 30 min con una gestora','Revisamos tu caso con lo que nos has contado','Presupuesto cerrado por escrito'],exc:[],nota:'Si decides seguir, te enviamos el presupuesto antes de empezar'},
+    medida:{t:'Presupuesto a medida',p:'Desde 150 €',u:'/mes + IVA',inc:['Volumen alto de facturación','Precio cerrado tras la primera consulta'],exc:[],nota:'Te enviamos el presupuesto por escrito'}
+  },
+  extras:{alta:'Alta en Hacienda y Seguridad Social: 80 € pago único (+ IVA)',urg:'Tramitación urgente (plazo en menos de 7 días): 50 € pago único (+ IVA)'}
+};
+const URG={k:'urg',q:'¿Tienes algún plazo con Hacienda o la Seguridad Social en menos de 7 días?',o:['Sí','No','No lo sé']};
+const F={
+  aut:{l:'Soy autónomo',g:'Autónomo',qs:[
+    {k:'alta',q:'¿Ya estás dado de alta como autónomo?',o:['Sí, ya lo estoy','Voy a darme de alta']},
+    {k:'fact',q:'¿Cuántas facturas emites y recibes al mes, más o menos?',o:['Menos de 30','Entre 30 y 100','Más de 100']},
+    {k:'res',q:'¿Dónde tienes tu domicilio fiscal?',o:['En España','Fuera de España']}],
+    decide:a=>a.res==='Fuera de España'?{no:'Solo trabajamos con actividades con domicilio fiscal en España.'}
+      :{tar:a.fact==='Más de 100'?'medida':a.fact==='Menos de 30'?'autBasico':'autPro',extra:a.alta==='Voy a darme de alta'?'alta':null}},
+  soc:{l:'Tengo una sociedad',g:'Sociedad',qs:[
+    {k:'trab',q:'¿Cuántos trabajadores tiene la empresa?',o:['Ninguno','De 1 a 10','Más de 10']},
+    {k:'fact',q:'¿Cuántas facturas mueve al mes?',o:['Menos de 100','Entre 100 y 300','Más de 300']}],
+    decide:a=>a.trab==='Más de 10'?{no:'Con más de 10 trabajadores necesitas un departamento laboral que ahora mismo no podemos darte con la calidad que merece.'}
+      :{tar:a.fact==='Menos de 100'?'soc':a.fact==='Entre 100 y 300'?'socPlus':'medida'}},
+  renta:{l:'Hacer la renta',g:'Declaración de la renta',qs:[
+    {k:'tipo',q:'¿Qué ingresos tuviste el año pasado?',o:['Solo nómina o pensión','También alquileres o inversiones','Soy autónomo']}],
+    decide:a=>a.tipo==='Soy autónomo'?{tar:'autBasico'}:{tar:a.tipo==='Solo nómina o pensión'?'rentaS':'rentaC'}},
+  lab:{l:'Nóminas y laboral',g:'Nóminas y laboral',qs:[
+    {k:'trab',q:'¿Para cuántos trabajadores?',o:['De 1 a 5','De 6 a 20','Más de 20']}],
+    decide:a=>a.trab==='Más de 20'?{no:'Para más de 20 trabajadores no aceptamos nuevos clientes este año.'}:{tar:'lab'}},
+  // Otro tema: el cliente escribe su consulta (no se le responde) y pide cita; el precio se da tras la primera consulta
+  otro:{l:'Otra cosa',g:'Consulta personalizada',consultaLibre:true,qs:[],
+    decide:()=>({tar:'consulta'})}
+};
+const STN=['Necesidad','Filtro','Tarifa','Datos','Cita'];
+const $=id=>document.getElementById(id);
+const log=$('log'),metro=$('metro');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;
+metro.insertAdjacentHTML('beforeend',STN.map(s=>`<div class="st"><i></i>${esc(s)}</div>`).join(''));
+const stations=[...metro.querySelectorAll('.st')];
+function station(i,bad){
+  stations.forEach((s,j)=>{s.classList.toggle('on',j<=i);s.classList.toggle('bad',!!bad&&j===i)});
+  const a=stations[0],b=stations[Math.max(i,0)];
+  $('fill').style.width=(b.offsetLeft-a.offsetLeft)+'px';
+}
+function scroll(){log.scrollTop=log.scrollHeight}
+function bubble(text,who){const d=document.createElement('div');d.className='b '+who;d.textContent=text;log.appendChild(d);scroll();return d}
+const bot=t=>bubble(t,'bot'),me=t=>bubble(t,'me');
+function opts(list,cb){
+  if(S.row)S.row.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const r=document.createElement('div');r.className='opts';
+  list.forEach(l=>{const b=document.createElement('button');b.type='button';b.textContent=l;
+    b.addEventListener('click',()=>{r.querySelectorAll('button').forEach(x=>x.disabled=true);S.row=null;S.reask=null;me(l);cb(l)});r.appendChild(b)});
+  log.appendChild(r);S.row=r;scroll();
+}
+function ask(text,list,cb){bot(text);opts(list,cb);S.reask=()=>{bot(text);opts(list,cb)}}
+function panel(){
+  const e=$('estado');e.textContent=S.estado;e.className='estado'+(S.estado==='Descartado'?' ko':S.estado.startsWith('Cualificado')||S.estado.startsWith('Cita')?' ok':'');
+  const f=S.svc?F[S.svc]:null,t=S.tar?C.tarifas[S.tar]:null;
+  const rows=[['Servicio',f?f.l:'—']];
+  if(f)f.qs.forEach(q=>{if(S.a[q.k])rows.push([q.q.replace(/^¿|\?$/g,'').slice(0,40)+'…',S.a[q.k]])});
+  if(S.a.urg)rows.push(['Urgencia',S.a.urg==='Sí'?`SÍ · ${S.urgNota||(F[S.svc].consultaLibre?'ver consulta':'pendiente de nota')}`:S.a.urg==='No lo sé'?'No lo sabe · revisar en la cita':'No']);
+  rows.push(['Tarifa vista',t?`${t.t} · ${t.p} ${t.u}`:'—']);
+  S.extras.forEach(x=>rows.push(['Extra',C.extras[x]]));
+  rows.push(['Dudas escritas',S.dudas.length?S.dudas.join(' | '):'—']);
+  rows.push(['Contacto',S.c?`${S.c.nombre} · ${S.c.email} · ${S.c.tel}`:'—']);
+  rows.push(['Gestora',S.svc&&gNombre(S.svc)?gNombre(S.svc):'—']);
+  if(S.consulta)rows.push(['Consulta',S.consulta]);
+  rows.push(['Cita',S.cita||'—']);
+  if(S.motivo)rows.push(['Motivo descarte',S.motivo]);
+  $('ficha').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+}
+function start(){
+  S={svc:null,a:{},qi:0,tar:null,extras:[],urgNota:null,nota:false,dudas:[],c:null,cita:null,estado:'En curso',motivo:null,row:null,reask:null,form:false,fase:null,consulta:null,esperaConsulta:false};
+  log.innerHTML='';station(0);panel();
+  bot(`Hola, soy el asistente automático de ${C.nombre} (no soy una persona). Te digo qué servicio encaja contigo, cuánto cuesta y te doy cita con un gestor.`);
+  ask('¿Qué necesitas?',Object.values(F).map(f=>f.l),l=>{S.svc=Object.keys(F).find(k=>F[k].l===l);S.qi=0;panel();next()});
+}
+function next(){
+  if(F[S.svc].consultaLibre&&S.consulta===null)return pedirConsulta();
+  const qs=[...F[S.svc].qs,URG];
+  if(S.qi<qs.length){const q=qs[S.qi];station(1);ask(q.q,q.o,v=>{S.a[q.k]=v;S.qi++;panel();if(q.k==='urg'&&v==='Sí'&&!F[S.svc].consultaLibre)return nota();/* en "Otra cosa" la gestión ya está descrita: directo a la cita */next()});return}
+  const r=F[S.svc].decide(S.a);
+  if(r.no)return descartar(r.no);
+  S.tar=r.tar;S.extras=[r.extra,S.a.urg==='Sí'?'urg':null].filter(Boolean);S.estado=S.a.urg==='Sí'?'Cualificado · URGENTE':'Cualificado';station(2);panel();
+  bot('Este es el plan que encaja con lo que me has contado:');
+  tarjeta(C.tarifas[S.tar],S.extras);
+  if(S.a.urg==='Sí')bot('Como tienes un plazo cercano, se suma la tarifa de tramitación urgente y te enseñaré huecos desde hoy mismo.');
+  if(S.a.urg==='No lo sé')bot('Como no sabes si tienes algún plazo cercano, el gestor lo revisará en la cita. Si resulta urgente, se aplicaría la tarifa urgente (50 € + IVA).');
+  bot(C.consulta);
+  decidir();
+}
+function decidir(){
+  ask('¿Te reservo la cita?',['Sí, quiero cita','Tengo dudas sobre el precio','Ahora no'],v=>{
+    if(v.startsWith('Sí')){if(S.c){station(4);S.estado='Cita pendiente';panel();bot(`Uso los datos que ya me diste, ${S.c.nombre}.`);return cita()}return formulario()}
+    if(v.startsWith('Tengo')){bot('El precio de la tarjeta es cerrado para lo que incluye. Si tu caso tiene algo especial, te lo concretamos por escrito en la primera consulta, que es gratuita.');return decidir()}
+    S.estado='Cualificado · no reserva';panel();bot('Sin problema. Aquí tienes la tarifa para cuando lo decidas.');fin();
+  });
+}
+// Cierre: en vez de "Empezar de nuevo", dudas u otra gestión con Gestitel
+function fin(primeraVez){
+  const hecho=S.fase==='hecho';
+  // Tras la cita: las dudas se escriben abajo, así que solo dos botones
+  const L=hecho?['Necesito hacer otra gestión','No tengo ninguna duda']:['Tengo una duda','Necesito hacer otra gestión','No tengo ninguna duda'];
+  if(!primeraVez)bot(hecho?'¿Te queda alguna duda más? Escríbela abajo y el gestor la tendrá antes de la videollamada.':`¿Necesitas algo más de ${C.nombre}?`);
+  opts(L,v=>{
+    if(v==='Tengo una duda'){bot('Escríbela abajo y se la paso al equipo.');$('txt').focus();return}
+    if(v==='Necesito hacer otra gestión')return otraGestion();
+    bot(hecho?`¡Perfecto, ${S.c.nombre}! Nos vemos en la videollamada. ¡Hasta pronto!`:`Gracias por escribir a ${C.nombre}. ¡Hasta pronto!`);
+  });
+}
+function otraGestion(){
+  const c=S.c;
+  S={svc:null,a:{},qi:0,tar:null,extras:[],urgNota:null,nota:false,dudas:[],c,cita:null,estado:'En curso',motivo:null,row:null,reask:null,form:false,fase:null,consulta:null,esperaConsulta:false};
+  station(0);panel();
+  ask('¿Qué otra gestión necesitas?',Object.values(F).map(f=>f.l),l=>{S.svc=Object.keys(F).find(k=>F[k].l===l);S.qi=0;panel();next()});
+}
+function descartar(m){
+  S.estado='Descartado';S.motivo=m;station(1,true);panel();
+  bot(m);bot(`Gracias por escribir a ${C.nombre}. Siento no poder ayudarte esta vez.`);
+  fin();
+}
+function pedirConsulta(){
+  station(1);S.esperaConsulta=true;S.reask=null;
+  bot('Cuéntame en unas líneas qué gestión necesitas. No te lo resuelvo por aquí, pero se lo paso a la gestora para que llegue a la videollamada con tu caso preparado.');
+  $('txt').placeholder='Escribe aquí tu consulta…';$('txt').focus();
+}
+function nota(){
+  bot('Entendido. Escríbeme abajo en una línea qué gestión es y la fecha límite (por ejemplo: «pago del IVA, vence el día 20»). Se lo paso al gestor.');
+  S.nota=true;opts(['Prefiero contarlo en la cita'],()=>{S.nota=false;S.urgNota='lo contará en la cita';panel();next()});
+  $('txt').focus();
+}
+function tarjeta(t,extras){
+  const d=document.createElement('div');d.className='tar';
+  d.innerHTML=`<h3>${esc(t.t)}</h3><div class="p">${esc(t.p)} <small>${esc(t.u)}</small></div><ul>${t.inc.map(i=>`<li class="y">${esc(i)}</li>`).join('')}${t.exc.map(i=>`<li class="n">${esc(i)}</li>`).join('')}</ul><div class="nota">${esc(t.nota)}</div>${extras.map(x=>`<div class="ex${x==='urg'?' urg':''}">+ ${esc(C.extras[x])}</div>`).join('')}`;
+  log.appendChild(d);scroll();
+}
+function formulario(){
+  station(3);S.form=true;
+  bot('Déjame tus datos y te paso el calendario:');
+  const f=document.createElement('form');f.className='f';f.noValidate=true;
+  f.innerHTML=`<label>Nombre<input type="text" name="nombre" autocomplete="name"></label><label>Email<input type="email" name="email" autocomplete="email"></label><label>Teléfono<input type="tel" name="tel" autocomplete="tel"></label><label class="chk"><input type="checkbox" name="ok"><span>Acepto la política de privacidad y que ${esc(C.nombre)} use estos datos solo para contactarme sobre esta consulta.</span></label><div class="err" role="alert"></div><button class="btn solid" type="submit">Ver calendario</button>`;
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const v={nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim()},er=f.querySelector('.err');
+    if(!v.nombre)return er.textContent='Falta el nombre.';
+    if(!/^\S+@\S+\.\S+$/.test(v.email))return er.textContent='Revisa el email.';
+    if(!/^[+\d\s]{9,}$/.test(v.tel))return er.textContent='Revisa el teléfono.';
+    if(!f.ok.checked)return er.textContent='Necesitamos tu consentimiento para contactarte.';
+    er.textContent='';[...f.elements].forEach(x=>x.disabled=true);
+    S.c=v;S.form=false;S.estado='Cita pendiente';station(4);panel();cita();
+  });
+  log.appendChild(f);scroll();f.nombre.focus();
+}
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const mins=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const hhmm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const fDia=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const gestoraDe=svc=>Object.keys(C.agenda.gestoras).find(id=>C.agenda.gestoras[id].servicios.includes(svc));
+const gNombre=svc=>{const id=gestoraDe(svc);return id?C.agenda.gestoras[id].nombre:''};
+const RES=[];// citas reservadas (en producción: la agenda real)
+function huecos(d,dur){
+  const A=C.agenda,fr=A.dias[d.getDay()];if(!fr||A.festivos.includes(key(d)))return[];
+  const lim=Date.now()+(S&&S.a.urg==='Sí'?A.antelacionUrgenteHoras:A.antelacionHoras)*3600e3,out=[];
+  fr.forEach(([a,b])=>{for(let m=mins(a);m+dur<=mins(b);m+=dur){
+    const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(m/60),m%60);
+    const k=key(d),gid=gestoraDe(S.svc);
+    // Solo horas libres. En producción: horario − eventos de la agenda real (lo calcula el backend).
+    if(t.getTime()>lim&&!RES.some(r=>r.gestora===gid&&r.k===k&&m<r.m+r.dur&&r.m<m+dur))out.push({m,libre:true});
+  }});
+  return out;
+}
+function dias(dur){
+  const out=[],d=new Date();d.setHours(0,0,0,0);
+  const gid=gestoraDe(S.svc),des=(gid&&C.agenda.gestoras[gid].descansos)||[];
+  let n=0;// solo cuentan los días reservables
+  const tope=S.a.urg==='Sí'?C.agenda.diasUrgente:60;// urgente: más allá de 7 días ya no llegaría a tiempo
+  for(let i=0;n<C.agenda.diasVisibles&&i<=tope;i++){
+    const x=new Date(d);x.setDate(d.getDate()+i);const k=key(x),lab=!!C.agenda.dias[x.getDay()];
+    if(lab&&C.agenda.festivos.includes(k)){if(out.length)out.push({d:x,h:[],fest:true});continue}
+    if(lab&&des.some(([a,b])=>k>=a&&k<=b)){out.push({d:x,h:[],desc:true});continue}
+    const h=huecos(x,dur);if(h.length){out.push({d:x,h});n++}
+  }
+  return out;
+}
+// Modo demo: calcula aquí. Modo real (C.api): GET /api/huecos del backend (horario − festivos − descansos − citas ya reservadas).
+async function cargarDias(dur){
+  if(!C.api)return{gestora:gNombre(S.svc),dur,dias:dias(dur)};
+  const r=await fetch(`${C.api}/api/huecos?servicio=${encodeURIComponent(S.svc)}&urgente=${S.a.urg==='Sí'}`);
+  if(!r.ok)throw new Error('huecos '+r.status);
+  const j=await r.json();
+  return{gestora:String(j.gestora),dur:Number(j.duracion)||dur,dias:j.dias.map(x=>{const[y,mo,da]=String(x.fecha).split('-').map(Number);
+    return{d:new Date(y,mo-1,da),h:(x.horas||[]).map(h=>({m:mins(String(h)),libre:true})),fest:x.estado==='FESTIVO',desc:x.estado==='DESCANSO'}})};
+}
+async function cita(){
+  let info;
+  try{info=await cargarDias(C.agenda.dur[S.svc]||30)}
+  catch(e){bot('Ahora mismo no puedo cargar el calendario. Inténtalo de nuevo en unos minutos.');fin();return}
+  const dur=info.dur,ds=info.dias;S.gestora=info.gestora;
+  if(!ds.some(x=>x.h.length)){bot(S.a.urg==='Sí'?`No quedan huecos en los próximos ${C.agenda.diasUrgente} días. Como es urgente, te llamaremos hoy al ${S.c.tel} para buscar una solución.`:`${S.gestora} no tiene huecos libres en las próximas semanas. Te escribiremos a ${S.c.email} en cuanto haya disponibilidad.`);fin();return}
+  bot(`¡Gracias, ${S.c.nombre}! Elige el día y la hora de tu videollamada con ${S.gestora}${F[S.svc].consultaLibre?'':`, que lleva ${F[S.svc].g.toLowerCase()} en ${C.nombre}`} (${dur} min):`);
+  const w=document.createElement('div');w.className='cal';
+  w.innerHTML=`<div class="days" role="listbox" aria-label="Días disponibles">${ds.map((x,i)=>`<button type="button" class="day${x.fest?' fest':''}${x.desc?' fest desc':''}" data-i="${i}"><span>${esc(x.d.toLocaleDateString('es-ES',{weekday:'short'}))}</span><b>${x.d.getDate()}</b><span>${x.fest?'Festivo':x.desc?'Descanso':esc(x.d.toLocaleDateString('es-ES',{month:'short'}))}</span></button>`).join('')}</div><div class="dlabel"></div><div class="slots"></div><button type="button" class="btn solid conf" disabled>Elige una hora</button>`;
+  let sel=null,selDay=null,busy=false;
+  const slots=w.querySelector('.slots'),conf=w.querySelector('.conf'),lab=w.querySelector('.dlabel');
+  const aviso=t=>{slots.innerHTML='<p class="small" style="margin:0;grid-column:1/-1">'+esc(t)+'</p>'};
+  function pick(i){
+    selDay=ds[i];sel=null;conf.disabled=true;conf.textContent='Elige una hora';
+    w.querySelectorAll('.day').forEach(b=>b.classList.toggle('sel',b.dataset.i==i));
+    lab.textContent=fDia(selDay.d)+(selDay.fest?' · Cerrado por festivo':selDay.desc?` · ${S.gestora} de descanso`:'');
+    if(selDay.desc)return aviso(`${S.gestora} tiene este día de descanso. Elige otro día.`);
+    if(selDay.fest)return aviso(`Este día ${C.nombre} está cerrado por festivo. Elige otro día.`);
+    slots.innerHTML=selDay.h.map(s=>`<button type="button" class="slot" data-m="${s.m}">${hhmm(s.m)}</button>`).join('');
+  }
+  w.querySelector('.days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b&&!conf.dataset.done&&!busy)pick(+b.dataset.i)});
+  slots.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled||conf.dataset.done||busy)return;
+    sel=+b.dataset.m;slots.querySelectorAll('.slot').forEach(x=>x.classList.toggle('sel',x===b));
+    conf.disabled=false;conf.textContent=`Confirmar ${selDay.d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})} a las ${hhmm(sel)}`});
+  conf.addEventListener('click',async()=>{
+    if(sel===null||busy)return;busy=true;conf.disabled=true;conf.textContent='Reservando…';
+    const t=C.tarifas[S.tar];
+    if(C.api){
+      try{
+        const res=await fetch(`${C.api}/api/citas`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          servicio:S.svc,fecha:key(selDay.d),hora:hhmm(sel),urgente:S.a.urg==='Sí',plazoDesconocido:S.a.urg==='No lo sé',notaUrgencia:S.urgNota,
+          tarifa:`${t.t} · ${t.p} ${t.u}`,extras:S.extras.map(x=>C.extras[x]),respuestas:S.a,consulta:S.consulta,dudas:S.dudas,
+          nombre:S.c.nombre,email:S.c.email,telefono:S.c.tel,consentimiento:true})});
+        if(res.status===409){w.querySelectorAll('button').forEach(b=>b.disabled=true);bot('Vaya, esa hora se acaba de ocupar. Te enseño los huecos actualizados:');return cita()}
+        if(!res.ok)throw new Error(res.status);
+        const j=await res.json();S.citaId=j.id;if(j.gestora)S.gestora=String(j.gestora);
+      }catch(e){busy=false;conf.disabled=false;conf.textContent='Reintentar';bot('No he podido confirmar la cita. Vuelve a pulsar el botón en unos segundos.');return}
+    }
+    conf.dataset.done='1';w.querySelectorAll('button').forEach(b=>b.disabled=true);conf.textContent='Cita confirmada';
+    RES.push({gestora:gestoraDe(S.svc),k:key(selDay.d),d:selDay.d,m:sel,dur,nombre:S.c.nombre,servicio:F[S.svc].l,tarifa:t.t,tel:S.c.tel,urg:S.a.urg==='Sí',nota:S.urgNota,consulta:S.consulta,dudas:S.dudas});
+    S.fase='hecho';S.cita=`${fDia(selDay.d)}, ${hhmm(sel)}–${hhmm(sel+dur)}`;S.estado='Cita confirmada';panel();agenda();
+    me(`${fDia(selDay.d)} a las ${hhmm(sel)}`);
+    bot(`Listo, ${S.c.nombre}. Tu videollamada con ${S.gestora} queda para el ${S.cita}.\nTe hemos enviado a ${S.c.email} la confirmación con el enlace de la videollamada.`);
+    {// botón para añadirla a su calendario (además del .ics que recibe por correo)
+      const st=new Date(selDay.d);st.setHours(0,sel,0,0);const en=new Date(st.getTime()+dur*6e4);
+      const g=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const u=new URL('https://calendar.google.com/calendar/render');
+      u.searchParams.set('action','TEMPLATE');u.searchParams.set('text',`Cita con ${C.nombre} - ${F[S.svc].g}`);u.searchParams.set('dates',`${g(st)}/${g(en)}`);u.searchParams.set('ctz','Europe/Madrid');u.searchParams.set('location',C.agenda.lugar);u.searchParams.set('details',`Videollamada con ${S.gestora}, de ${C.nombre}.`);
+      const a=document.createElement('a');a.className='btn';a.href=u.toString();a.target='_blank';a.rel='noopener';a.textContent='Añadir a mi Google Calendar';a.style.alignSelf='flex-start';log.appendChild(a);
+    }
+    bot('¿Te queda alguna duda? Escríbela abajo y el gestor la tendrá antes de la videollamada.');
+    fin(true);
+  });
+  S.fase='cal';log.appendChild(w);pick(Math.max(0,ds.findIndex(x=>x.h.length)));
+  if(S.a.urg==='Sí')bot(`Como es urgente, solo te enseño huecos de los próximos ${C.agenda.diasUrgente} días.`);
+  bot('Si mientras eliges te surge alguna duda, escríbela abajo y se la paso al gestor.');scroll();
+}
+function agenda(){
+  const el=$('agenda');
+  const s=[...RES].sort((a,b)=>a.k.localeCompare(b.k)||a.m-b.m);
+  el.innerHTML=Object.entries(C.agenda.gestoras).map(([id,g])=>{const mias=s.filter(r=>r.gestora===id);const fd=k=>new Date(k+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});return `<h3 class="agh">${esc(g.nombre)} <small>${esc(g.servicios.map(x=>F[x].g).join(' · '))}</small>${(g.descansos||[]).map(([a,b])=>`<span class="descs">Descanso: ${esc(fd(a))} – ${esc(fd(b))}</span>`).join('')}</h3>`+(mias.length?'<ul class="ag">'+mias.map(r=>`<li class="${r.urg?'u':''}"><b>${esc(r.d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))} · ${hhmm(r.m)}</b><span>${esc(r.nombre)} — ${esc(r.servicio)} (${esc(r.tarifa)}) · ${esc(r.tel)}</span>${r.urg?`<span class="un">URGENTE · ${esc(r.nota||'')}</span>`:''}${r.consulta?`<span>Consulta: ${esc(r.consulta)}</span>`:''}${r.dudas.length?`<span>Dudas: ${esc(r.dudas.join(' | '))}</span>`:''}</li>`).join('')+'</ul>':'<p class="small" style="margin:0 0 6px">Sin citas todavía.</p>')}).join('');
+}
+$('in').addEventListener('submit',ev=>{
+  ev.preventDefault();const i=$('txt'),t=i.value.trim();if(!t)return;i.value='';
+  if(S.esperaConsulta){me(t);S.esperaConsulta=false;S.consulta=t;$('txt').placeholder='Escribe aquí…';panel();bot('Gracias, queda apuntado para la gestora.');return next()}
+  if(S.nota){me(t);S.nota=false;S.urgNota=t;if(S.row)S.row.querySelectorAll('button').forEach(b=>b.disabled=true);S.row=null;S.reask=null;panel();bot('Apuntado, el gestor lo verá antes de la cita.');return next()}
+  me(t);
+  S.dudas.push(t);panel();
+  if(S.form){bot('Para seguir, rellena el formulario de arriba.');return}
+  if(S.fase==='cal'){bot('Apuntada para el gestor. Cuando quieras, elige tu hora en el calendario de arriba.');return}
+  if(S.fase==='hecho'){if(C.api&&S.citaId)fetch(`${C.api}/api/citas/${encodeURIComponent(S.citaId)}/dudas`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:t})}).catch(()=>{});agenda();bot('Apuntada: el gestor la verá antes de la videollamada.');fin();return}
+  bot('Por aquí no puedo resolver consultas: la respuesta depende de tu caso concreto y es justo lo que vemos en la primera consulta, que es gratuita. Te dejo la duda apuntada para el gestor.');
+  if(S.reask)S.reask();else fin();
+});
+$('copy').addEventListener('click',async()=>{
+  const t=S.tar?C.tarifas[S.tar]:null;
+  const j=JSON.stringify({estado:S.estado,servicio:S.svc?F[S.svc].l:null,respuestas:S.a,tarifa:t?`${t.t} ${t.p} ${t.u}`:null,extras:S.extras.map(x=>C.extras[x]),urgencia:S.a.urg||null,notaUrgencia:S.urgNota,consulta:S.consulta,dudas:S.dudas,contacto:S.c,cita:S.cita,motivoDescarte:S.motivo},null,2);
+  try{await navigator.clipboard.writeText(j);$('copy').textContent='Copiado'}catch(e){$('copy').textContent='No se pudo copiar'}
+  setTimeout(()=>{$('copy').textContent='Copiar JSON del lead'},1800);
+});
+new ResizeObserver(()=>station(stations.filter(s=>s.classList.contains('on')).length-1,stations.some(s=>s.classList.contains('bad')))).observe(metro);
+agenda();
+start();
+}
+</script>
+</body>
+</html>
